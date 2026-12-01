@@ -47,8 +47,7 @@ public static class TransactionExtensions
             transaction.Tags != null ? string.Join(",", transaction.Tags.Select(tag => tag.Name)) : "",
             transaction.AccountSequenceNumber.ToString(),
             transaction.PaymentRequestID?.ToString() ?? "",
-            transaction.PaymentRequestCustomFields?.Select(kv => $"{kv.Key}: {kv.Value}")
-                .Aggregate((a, b) => $"{a}, {b}") ?? string.Empty,
+            string.Join(", ", transaction.PaymentRequestCustomFields?.Select(kv => $"{kv.Key}: {kv.Value}") ?? []),
             transaction.FxRate?.ToString(CultureInfo.InvariantCulture) ?? "",
             transaction is { FxAmount: not null, FxCurrency: not null }
                 ? PaymentAmount.GetRoundedAmount(transaction.FxCurrency.Value, transaction.FxAmount.Value)
