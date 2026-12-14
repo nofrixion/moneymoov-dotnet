@@ -63,8 +63,8 @@ public class StatementHeader
     public string MerchantName { get; set; }
 
     /// <summary>
-    /// Merchant's address, one line per part (address lines, town, post code, country),
-    /// separated by new lines. Not shown on statements for trust accounts.
+    /// Merchant's address, separated by new lines: "address line 1, address line 2" and
+    /// "town, post code, country". Not shown on statements for trust accounts.
     /// </summary>
     public string MerchantAddress { get; set; }
 
