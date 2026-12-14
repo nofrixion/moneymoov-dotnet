@@ -8,6 +8,7 @@
 // 
 //   History:
 //   13 May 2026  Constantine Nalimov  Created.
+//   14 Dec 2026  Constantine Nalimov  Cover empty and populated custom fields.
 // 
 //   License:
 //   MIT.
@@ -20,6 +21,34 @@ namespace MoneyMoov.UnitTests.Models;
 
 public class PaymentRequestExportTests
 {
+    [Fact]
+    public void PaymentRequest_CsvExport_EmptyCustomFields_MatchMissingCustomFields()
+    {
+        var paymentRequest = new PaymentRequest { HostedPayCheckoutUrl = "https://example.com/pay/123" };
+        var rowWithoutFields = paymentRequest.ToCsvRow();
+
+        paymentRequest.CustomFields = [];
+
+        Assert.Equal(rowWithoutFields, paymentRequest.ToCsvRow());
+        Assert.EndsWith(",,\"https://example.com/pay/123\"", rowWithoutFields);
+    }
+
+    [Fact]
+    public void PaymentRequest_CsvExport_CustomFields_AreQuotedAsOneColumn()
+    {
+        var paymentRequest = new PaymentRequest
+        {
+            CustomFields =
+            [
+                new() { Name = "Building", Value = "A, West" },
+                new() { Name = "Unit", Value = "\"12\"" }
+            ],
+            HostedPayCheckoutUrl = "https://example.com/pay/123"
+        };
+
+        Assert.EndsWith("\"Building: A, West, Unit: \"\"12\"\"\",\"https://example.com/pay/123\"", paymentRequest.ToCsvRow());
+    }
+
     [Fact]
     public void PaymentRequest_CsvExport_IncludesHostedPayCheckoutUrl()
     {
