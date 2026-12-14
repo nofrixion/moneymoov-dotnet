@@ -56,11 +56,27 @@ public class StatementHeader
     /// NoFrixion's name and address.
     /// </summary>
     public string NoFrixionDetails { get; set; }
-    
+
     /// <summary>
-    /// Merchant's name and address.
+    /// Merchant's name.
     /// </summary>
-    public string MerchantDetails { get; set; }
+    public string MerchantName { get; set; }
+
+    /// <summary>
+    /// Merchant's address, separated by new lines: "address line 1, address line 2" and
+    /// "town, post code, country". Not shown on statements for trust accounts.
+    /// </summary>
+    public string MerchantAddress { get; set; }
+
+    /// <summary>
+    /// Merchant's name. Kept for existing callers; use <see cref="MerchantName"/>.
+    /// </summary>
+    [Obsolete($"Use {nameof(MerchantName)} instead.")]
+    public string MerchantDetails
+    {
+        get => MerchantName;
+        set => MerchantName = value;
+    }
 
     /// <summary>
     /// The statement's period specified in d MMM - d MMM yyyy format.
