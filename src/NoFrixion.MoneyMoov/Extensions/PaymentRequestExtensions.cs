@@ -9,6 +9,7 @@
 //   History:
 //   09 06 2023  Donal O'Connor   Created, Harcourt Street,
 //  Dublin, Ireland.
+//   14 Dec 2026  Constantine Nalimov  Export empty custom fields as a blank CSV column.
 // 
 //   License:
 //   MIT.
@@ -557,8 +558,7 @@ public static class PaymentRequestExtensions
                 ? string.Join(",", paymentRequest.Tags.Select(t => t.Name))
                 : "",
             paymentRequest.DueDate?.ToString("o") ?? "",
-            paymentRequest.CustomFields?.Select(cf => $"{cf.Name}: {cf.Value}")
-                .Aggregate((current, next) => $"{current}, {next}") ?? "",
+            string.Join(", ", paymentRequest.CustomFields?.Select(cf => $"{cf.Name}: {cf.Value}") ?? []),
             paymentRequest.HostedPayCheckoutUrl ?? "",
         };
 
